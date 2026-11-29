@@ -1,3 +1,5 @@
+<!-- Katanya ini bagian yang mengatur rute URL pada aplikasi yang kita buat dengan laravel.  -->
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -16,6 +18,14 @@ Route::get('/login', function() {
 
 Route::get('/mahasiswa', function() {
     return view('mahasiswa');
+});
+
+Route::get('halo', function() {
+    return "hallooo";
+});
+
+Route::get('blog', function() {
+    return view('blog');
 });
 
 
