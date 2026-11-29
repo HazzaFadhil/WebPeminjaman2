@@ -1,3 +1,5 @@
+
+view ini katanya bagian antarmuka atau bagian depan aplikasi, segala sesuatu yang diproses dalam sistem akan ditampilkan pada view
 <!DOCTYPE html>
 <html lang="en">
 

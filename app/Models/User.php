@@ -1,3 +1,5 @@
+<!-- MODEL katanya bagian yang berurusan dengan database -->
+
 <?php
 
 namespace App\Models;
