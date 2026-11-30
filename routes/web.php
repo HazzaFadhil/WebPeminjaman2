@@ -1,9 +1,10 @@
-<!-- Katanya ini bagian yang mengatur rute URL pada aplikasi yang kita buat dengan laravel.  -->
-
 <?php
+// Katanya ini bagian yang mengatur rute URL pada aplikasi yang kita buat dengan laravel.
 
 use App\Http\Controllers\DosenController;
+use App\Http\Controllers\PegawaiController;
 use Illuminate\Support\Facades\Route;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -31,4 +32,4 @@ Route::get('blog', function() {
 
 Route::get('/dosen', [DosenController::class, 'index']);
 
-
+Route::get('/pegawai/{n}', [PegawaiController::class, 'index']);

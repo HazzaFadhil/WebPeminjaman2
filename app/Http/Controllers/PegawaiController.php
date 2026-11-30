@@ -1,12 +1,15 @@
 <?php
-
+ 
 namespace App\Http\Controllers;
-
+ 
 use Illuminate\Http\Request;
-
+ 
 class PegawaiController extends Controller
 {
-    //disini controller pegawai
+    public function index($n){
+ 
+    	return $n;
+ 
+    }
+ 
 }
-
-?>
