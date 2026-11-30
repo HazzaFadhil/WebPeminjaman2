@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4. Passing data Controler ke view</title>
+</head>
+<body>
+    <h1>Passing data Controller ke view</h1>
+    <input type="image" src="data:image/png;base64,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" alt="logo laravel">
+
+    <br>
+    
+    <p>
+        Nama : {{ $nama }}  
+    </p>
+
+    <p>Mata Pelajaran</p>
+    <ul>
+        @foreach($matkul as $a)
+
+        <li>
+            {{ $a }}
+        </li>
+
+        @endforeach
+    </ul>
+</body>
+</html>

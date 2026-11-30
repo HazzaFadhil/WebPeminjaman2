@@ -2,6 +2,7 @@
 
 <?php
 
+use App\Http\Controllers\DosenController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -27,5 +28,7 @@ Route::get('halo', function() {
 Route::get('blog', function() {
     return view('blog');
 });
+
+Route::get('/dosen', [DosenController::class, 'index']);
 
 
