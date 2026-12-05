@@ -5,6 +5,7 @@ use App\Http\Controllers\DosenController;
 use App\Http\Controllers\PegawaiController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\CatatanController;
 
 
 Route::get('/', function () {
@@ -42,3 +43,7 @@ Route::post('/formulir/proses', [PegawaiController::class, 'proses']);
 Route::get('/blog', [BlogController::class, 'home']);
 Route::get('/blog/tentang', [BlogController::class, 'tentang']);
 Route::get('/blog/kontak', [BlogController::class, 'kontak']);
+
+
+Route::get('/tambah-catatan', [CatatanController::class, 'tambahCatatan']);
+Route::post('/store-catatan', [CatatanController::class, 'storeCatatan']);
