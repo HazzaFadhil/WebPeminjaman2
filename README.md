@@ -57,3 +57,17 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+
+File Migration : Mendefinisikan struktur kolom tabel di database (misalnya id, isi / judul, timestamps).
+
+Model : Menghubungkan kode PHP ke tabel catatans via Eloquent ORM dan mengatur $fillable agar kolom bisa diisi saat Catatan::create(...).
+
+Controller : Mengatur dua alur utama:
+1. Menampilkan halaman + mengambil daftar data dari database untuk tabel di bawah form (index() atau create()).
+
+2. Menerima data form, memvalidasi, menyimpan ke database (store(Request $request)), lalu mengarahkan kembali (redirect()).
+
+Routes : Menghubungkan URL ke method di CatatanController—satu rute GET untuk menampilkan halaman + tabel, dan satu rute POST untuk memproses penyimpanan (store).
+
+View Blade : Menampilkan form input (<textarea> / <input> + @csrf + tombol submit) di bagian atas, lalu menampilkan tabel (<table>) berisi data yang sudah tersimpan di bagian bawah.

@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catatan</title>
 </head>
+
 <body>
     <h1>Tambah Catatan</h1>
 
-    <!-- Menampilkan pesan sukses dari Controller -->
     @if (session('success'))
         <p style="color: green;">{{ session('success') }}</p>
     @endif
 
-    <!-- Menampilkan pesan error jika input kosong -->
     @if ($errors->any())
         <ul style="color: red;">
             @foreach ($errors->all() as $error)
@@ -22,31 +22,45 @@
         </ul>
     @endif
 
-    <form action="/store-catatan" method="POST">
+    <form action="/tambah-catatan/proses" method="POST">
         @csrf
-        Judul: <input type="text" name="judul" value="{{ old('judul') }}"><br>
-        Isi: <input type="text" name="isi" value="{{ old('isi') }}"><br>
-        <input type="submit" value="Simpan">
+        <div>
+            <label for="judul">Judul:</label><br>
+            <input type="text" id="judul" name="judul" value="{{ old('judul') }}">
+        </div>
+        <br>
+        <div>
+            <label for="isi">Isi:</label><br>
+            <textarea id="isi" name="isi" rows="4" cols="30">{{ old('isi') }}</textarea>
+        </div>
+        <br>
+        <button type="submit">Simpan</button>
     </form>
 
     <br>
 
-    <table border="1">
-        <tr>
-            <th>No</th>
-            <th>Judul</th>
-            <th>Isi</th>
-        </tr>
-
-        <!-- Pindahkan @foreach ke luar tag <tr> agar setiap data membuat baris baru -->
-        @foreach ($catatan as $item)
-    <tr>
-        <td>{{ $loop->iteration }}</td>
-        <td>{{ $item->judul }}</td>
-        <td>{{ $item->isi }}</td>
-    </tr>
-@endforeach
-
+    <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Judul</th>
+                <th>Isi</th>
+            </tr>
+        </thead>
+        <tbody>
+            @forelse ($catatan as $item)
+                <tr>
+                    <td>{{ $loop->iteration }}</td>
+                    <td>{{ $item->judul }}</td>
+                    <td>{{ $item->isi }}</td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="3">Belum ada catatan.</td>
+                </tr>
+            @endforelse
+        </tbody>
     </table>
 </body>
+
 </html>
