@@ -17,7 +17,12 @@ class PegawaiController extends Controller
 
         //syntax diatas ini kaya select * from pegawai aja. nah return view ini untuk
         //nampilin ke view
-        
+
+    }
+
+    public function tambah() 
+    {
+        return view('tambah_index');
     }
 
     public function formulir() {
@@ -31,5 +36,7 @@ class PegawaiController extends Controller
      	$alamat = $request->input('alamat');
         return "Nama : ".$nama.", alamat : ".$alamat;
     }
+
+    
  
 }

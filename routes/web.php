@@ -45,5 +45,6 @@ Route::get('/tambah-catatan', [CatatanController::class, 'tambahCatatan']);
 Route::get('/tambah-catatan/proses', [CatatanController::class, 'proses']);
 Route::post('/tambah-catatan/proses', [CatatanController::class, 'storeCatatan']);
 
-Route::get('/pegawai/{nama}', [PegawaiController::class, 'index']);
-Route::get('pegawai', [pegawaiController::class, 'index']);
+
+Route::get('/pegawai', [PegawaiController::class, 'index']);
+Route::get('/pegawai/tambah', [PegawaiController::class, 'tambah']);
