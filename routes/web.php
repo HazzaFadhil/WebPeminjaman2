@@ -34,8 +34,6 @@ Route::get('blog', function() {
 
 Route::get('/dosen', [DosenController::class, 'index']);
 
-Route::get('/pegawai/{nama}', [PegawaiController::class, 'index']);
-
 Route::get('/formulir', [PegawaiController::class, 'formulir']);
 Route::post('/formulir/proses', [PegawaiController::class, 'proses']);
 
@@ -43,7 +41,9 @@ Route::get('/blog', [BlogController::class, 'home']);
 Route::get('/blog/tentang', [BlogController::class, 'tentang']);
 Route::get('/blog/kontak', [BlogController::class, 'kontak']);
 
-
 Route::get('/tambah-catatan', [CatatanController::class, 'tambahCatatan']);
 Route::get('/tambah-catatan/proses', [CatatanController::class, 'proses']);
 Route::post('/tambah-catatan/proses', [CatatanController::class, 'storeCatatan']);
+
+Route::get('/pegawai/{nama}', [PegawaiController::class, 'index']);
+Route::get('pegawai', [pegawaiController::class, 'index']);
