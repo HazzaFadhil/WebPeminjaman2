@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>9 tutorial crud laravel - query builder</title>
 </head>
+
 <body>
     <h2>
         malasngoding.com
@@ -12,6 +14,9 @@
     <h3>
         Data Pegawai cik
     </h3>
+    @if (session('success'))
+        <p style="color: green;">{{ session('success') }}</p>
+    @endif
 
     <a href="/pegawai/tambah"> + Tambah Pegawai Baru</a>
     <br>
@@ -26,19 +31,20 @@
             <th>Opsi</th>
         </tr>
         @foreach ($pegawai as $p)
-        <tr>
-            <td>{{ $p->pegawai_nama }}</td>
-            <td>{{ $p->pegawai_jabatan }}</td>
-            <td>{{ $p->pegawai_umur }}</td>
-            <td>{{ $p->pegawai_alamat }}</td>
-            <td>
-                <a href="/pegawai/edit/{{ $p->pegawai_id }}">Edit</a>
+            <tr>
+                <td>{{ $p->pegawai_nama }}</td>
+                <td>{{ $p->pegawai_jabatan }}</td>
+                <td>{{ $p->pegawai_umur }}</td>
+                <td>{{ $p->pegawai_alamat }}</td>
+                <td>
+                    <a href="/pegawai/edit/{{ $p->pegawai_id }}">Edit</a>
 
-                <a href="/pegawai/hapus/{{ $p->pegawai_id }}">Hapus</a>
-            </td>
-        </tr>
+                    <a href="/pegawai/hapus/{{ $p->pegawai_id }}">Hapus</a>
+                </td>
+            </tr>
         @endforeach
     </table>
-    
+
 </body>
+
 </html>
