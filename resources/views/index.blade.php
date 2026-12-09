@@ -4,16 +4,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>9 tutorial crud laravel - query builder</title>
+    <title>15 tutorial Membuat Pagination Pada Laravel</title>
 </head>
 
 <body>
-    <h2>
-        malasngoding.com
-    </h2>
-    <h3>
-        Data Pegawai cik
-    </h3>
+
+    <style type="text/css">
+        .pagination-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        .pagination {
+            display: flex;
+            gap: 6px;
+            padding: 0;
+            margin: 0;
+            align-items: center;
+            list-style: none;
+        }
+
+        .pagination svg {
+            width: 16px;
+            height: 16px;
+        }
+    </style>
+
+    <h2>malasngoding.com</h2>
+
+    <h3>Data Pegawai cik</h3>
+
     @if (session('success'))
         <p style="color: green;">{{ session('success') }}</p>
     @endif
@@ -45,6 +66,14 @@
         @endforeach
     </table>
 
+    <br>
+    Halaman: {{ $pegawai->currentPage() }} <br />
+    Jumlah Data: {{ $pegawai->total() }} <br />
+    Data Per halaman: {{ $pegawai->perPage() }} <br>
+
+    <div class="pagination-wrapper">
+        {{ $pegawai->links('pagination::bootstrap-4') }}
+    </div>
 </body>
 
 </html>
