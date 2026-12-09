@@ -19,6 +19,17 @@ class PegawaiController extends Controller
         //nampilin ke view
 
     }
+
+    public function cari(Request $request)
+    {
+        $cari = $request->cari;
+
+        $pegawai = DB::table('pegawai')
+        ->where('pegawai_nama','like',"%".$cari."%")
+		->paginate();
+
+        return view('index', ['pegawai' => $pegawai]);
+    }
     public function tambah() 
     {
         return view('tambah_index');
