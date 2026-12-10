@@ -5,31 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>15 tutorial Membuat Pagination Pada Laravel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="{{ asset('css/style.css') }}">
 </head>
 
 <body>
-
-    <style type="text/css">
-        .pagination-wrapper {
-            display: flex;
-            justify-content: center;
-            margin-top: 12px;
-        }
-
-        .pagination {
-            display: flex;
-            gap: 6px;
-            padding: 0;
-            margin: 0;
-            align-items: center;
-            list-style: none;
-        }
-
-        .pagination svg {
-            width: 16px;
-            height: 16px;
-        }
-    </style>
 
     <h2>malasngoding.com</h2>
 
@@ -39,8 +19,8 @@
         Cari Data Pegawai : 
     </p>
     <form action="/pegawai/cari" method="GET">
-		<input type="text" name="cari" placeholder="Cari Pegawai .." value="{{ old('cari') }}">
-		<input type="submit" value="CARI">
+		<input type="text" name="cari" placeholder="Cari Pegawai .." value="{{ old('cari') }}" class="form-control d-inline-block w-auto">
+		<input type="submit" value="CARI" class="btn btn-primary btn-sm">
 	</form>
     
     <br>
@@ -53,7 +33,7 @@
     <br>
     <br>
 
-    <table border="1">
+    <table border="1" class="table table-bordered table-striped">
         <tr>
             <th>Nama</th>
             <th>Jabatan</th>
@@ -68,9 +48,9 @@
                 <td>{{ $p->pegawai_umur }}</td>
                 <td>{{ $p->pegawai_alamat }}</td>
                 <td>
-                    <a href="/pegawai/edit/{{ $p->pegawai_id }}">Edit</a>
+                    <a class="btn btn-warning btn-sm" href="/pegawai/edit/{{ $p->pegawai_id }}">Edit</a>
 
-                    <a href="/pegawai/hapus/{{ $p->pegawai_id }}">Hapus</a>
+                    <a class="btn btn-danger btn-sm" href="/pegawai/hapus/{{ $p->pegawai_id }}">Hapus</a>
                 </td>
             </tr>
         @endforeach
