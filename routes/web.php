@@ -57,3 +57,4 @@ Route::get('/pegawai/cari', [PegawaiController::class, 'cari']);
 
 Route::get('/input', [MalasngodingController::class, 'input']);
 Route::post('/proses', [MalasngodingController::class, 'proses']);
+Route::get('/pegawai', [PegawaiController::class, 'index']);

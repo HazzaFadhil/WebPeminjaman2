@@ -14,21 +14,17 @@ class PegawaiSeeder extends Seeder
      */
     public function run()
     {
+        // data faker indonesia
         $faker = Faker::create('id_ID');
-        for($i = 1; $i <= 50; $i++){
+
+        // membuat data dummy sebanyak 10 record
+        for ($x = 1; $x <= 10; $x++) {
+
+            // insert data dummy pegawai dengan faker
             DB::table('pegawai')->insert([
-                'pegawai_nama' => $faker->name(),
-                'pegawai_jabatan' => $faker->jobTitle(),
-                'pegawai_umur' => $faker->numberBetween(20, 60),
-                'pegawai_alamat' => $faker->address()
+                'nama' => $faker->name,
+                'alamat' => $faker->address,
             ]);
         }
-        //insert data ke table pegawai
-        DB::table('pegawai')->insert([
-            'pegawai_nama' => 'John ',
-            'pegawai_jabatan' => 'Manager',
-            'pegawai_umur' => 17,
-            'pegawai_alamat' => 'CKM, jawabarat'
-        ]);
     }
 }
