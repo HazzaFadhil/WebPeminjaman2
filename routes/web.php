@@ -2,6 +2,7 @@
 // Katanya ini bagian yang mengatur rute URL pada aplikasi yang kita buat dengan laravel.
 
 use App\Http\Controllers\DosenController;
+use App\Http\Controllers\MalasngodingController;
 use App\Http\Controllers\PegawaiController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BlogController;
@@ -54,5 +55,5 @@ Route::post('/pegawai/update', [PegawaiController::class, 'update']);
 Route::get('/pegawai/hapus/{id}', [PegawaiController::class, 'hapus']);
 Route::get('/pegawai/cari', [PegawaiController::class, 'cari']);
 
-Route::get('/input', [PegawaiController::class, 'input']);
-Route::post('/proses', [PegawaiController::class, 'proses']);
+Route::get('/input', [MalasngodingController::class, 'input']);
+Route::post('/proses', [MalasngodingController::class, 'proses']);
