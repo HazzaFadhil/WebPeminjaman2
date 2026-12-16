@@ -7,6 +7,7 @@ use App\Http\Controllers\PegawaiController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CatatanController;
+use App\Http\Controllers\GuruController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -65,3 +66,8 @@ Route::get('/pegawai/edit/{id}', [PegawaiController::class, 'edit']);
 // Route::post('/pegawai/update', [PegawaiController::class, 'update']);
 Route::put('/pegawai/update/{id}', [PegawaiController::class, 'update']);
 Route::get('/pegawai/hapus/{id}', [PegawaiController::class, 'hapus']);
+
+//soft delete
+Route::get('/guru', [GuruController::class, 'index']);
+Route::get('/guru/hapus/{id}', [GuruController::class, 'index']);
+
