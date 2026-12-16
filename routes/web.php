@@ -69,5 +69,9 @@ Route::get('/pegawai/hapus/{id}', [PegawaiController::class, 'hapus']);
 
 //soft delete
 Route::get('/guru', [GuruController::class, 'index']);
-Route::get('/guru/hapus/{id}', [GuruController::class, 'index']);
-
+Route::get('/guru/hapus/{id}', [GuruController::class, 'hapus']);
+Route::get('/guru/trash', [GuruController::class, 'trash']);
+Route::get('/guru/kembalikan/{id}', [GuruController::class, 'kembalikan']);
+Route::get('/guru/kembalikan_semua', [GuruController::class, 'kembalikan_semua']);
+Route::get('/guru/hapus_permanen/{id}', [GuruController::class, 'hapus_permanen']);
+Route::get('/guru/hapus_permanen_semua', [GuruController::class, 'hapus_permanen_semua']);

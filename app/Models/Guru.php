@@ -8,7 +8,5 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Guru extends Model
 {
     use SoftDeletes;
-    protected $table = "guru";
-
-    protected $dates = ['delete_at'];
+    protected $table = 'guru';
 }
