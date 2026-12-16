@@ -20,9 +20,18 @@
                 <br />
                 <br />
 
-                <form method="post" action="/pegawai/store">
+                @if ($errors->any())
+                    <div class="alert alert-danger">
+                        <ul class="mb-0">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
 
-                    {{ csrf_field() }}
+                <form method="post" action="/pegawai/store">
+                    @csrf
 
                     <div class="form-group">
                         <label>Nama</label>
@@ -48,7 +57,6 @@
                     <div class="form-group">
                         <input type="submit" class="btn btn-success" value="Simpan">
                     </div>
-
                 </form>
             </div>
         </div>
