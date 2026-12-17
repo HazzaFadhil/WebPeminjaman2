@@ -10,6 +10,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CatatanController;
 use App\Http\Controllers\GuruController;
 use App\Http\Controllers\PenggunaController;
+use App\Http\Controllers\WebContoller;
 
 Route::get('/', function () {
     return view('welcome');
@@ -80,3 +81,6 @@ Route::get('/guru/hapus_permanen_semua', [GuruController::class, 'hapus_permanen
 
 //relasi One To 
 Route::get('/pengguna', [PenggunaController::class, 'index']);
+
+//relasi 
+Route::get('/article', [WebController::class, 'index']);
