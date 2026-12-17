@@ -10,7 +10,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CatatanController;
 use App\Http\Controllers\GuruController;
 use App\Http\Controllers\PenggunaController;
-use App\Http\Controllers\WebContoller;
+use App\Http\Controllers\WebController;
 
 Route::get('/', function () {
     return view('welcome');
