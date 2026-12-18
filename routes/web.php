@@ -88,3 +88,13 @@ Route::get('/article', [WebController::class, 'index']);
 
 //relasi many to many
 Route::get('/anggota', [DikiController::class, 'index']);
+
+//26. Login dan Register dengan Laravel
+// //Tabel users (sudah ada migration bawaan Laravel: id, name, email, password, dll.).
+// Route autentikasi (login, register, logout, reset password).
+// Controller di folder Auth + halaman dashboard setelah login.
+// View Blade di resources/views/auth/.
+
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

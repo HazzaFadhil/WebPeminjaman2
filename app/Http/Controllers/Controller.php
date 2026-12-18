@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
-//Nah kalau Controller ini katanya bagian yang menengahi antar MODEL dan VIEW, jadi CONTROLLER lah yang menjadi pengendali dari sebuah sistem.
-abstract class Controller
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Foundation\Validation\ValidatesRequests;
+use Illuminate\Routing\Controller as BaseController;
+
+class Controller extends BaseController
 {
-    //
+    use AuthorizesRequests, ValidatesRequests;
 }
