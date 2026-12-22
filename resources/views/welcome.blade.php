@@ -6,6 +6,6 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>Hallo aku fadhil</h1>
+    <h1>Hallo aku hazza</h1>
 </body>
 </html>
