@@ -1,17 +1,19 @@
 <?php
 // Katanya ini bagian yang mengatur rute URL pada aplikasi yang kita buat dengan laravel.
 
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DosenController;
 use App\Http\Controllers\MalasngodingController;
 use App\Http\Controllers\PegawaiController;
 use App\Models\Pengguna;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CatatanController;
 use App\Http\Controllers\GuruController;
 use App\Http\Controllers\PenggunaController;
 use App\Http\Controllers\WebController;
 use App\Http\Controllers\DikiController;
+use App\Http\Controllers\EnkripsiController;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -98,3 +100,9 @@ Route::get('/anggota', [DikiController::class, 'index']);
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+
+//enkripsi
+Route::get('/enkripsi', [EnkripsiController::class, 'enkripsi']);
+ROute::get('/data', [EnkripsiController::class, 'data']);
+route::get('/data/{data_rahasia}', [EnkripsiController::class, 'dataProses']);
