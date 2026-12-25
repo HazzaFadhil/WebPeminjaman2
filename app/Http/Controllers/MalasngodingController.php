@@ -21,4 +21,16 @@ class MalasngodingController extends Controller
 
         return view('proses', ['data' => $request]);
     }
+    public function index(string $nama)
+    {
+        if ($nama === 'malasngoding') {
+            abort(403, 'Anda tidak punya akses karena anda Malas Ngoding');
+        }
+
+        if ($nama === 'diki') {
+            return "Halo, {$nama}";
+        }
+
+        abort(404);
+    }
 }

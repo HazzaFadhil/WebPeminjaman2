@@ -67,6 +67,7 @@ Route::post('/tambah-catatan/proses', [CatatanController::class, 'storeCatatan']
 
 Route::get('/input', [MalasngodingController::class, 'input']);
 Route::post('/proses', [MalasngodingController::class, 'proses']);
+Route::get('/malasngoding/{nama}', [MalasngodingController::class, 'index']);
 
 //Route Crud Eloquent
 Route::get('/pegawai', [PegawaiController::class, 'index']);
@@ -130,3 +131,6 @@ Route::get('/pesan', [NotifController::class, 'index']);
 Route::get('/pesan/sukses', [NotifController::class, 'sukses']);
 Route::get('/pesan/peringatan', [NotifController::class, 'peringatan']);
 Route::get('/pesan/gagal', [NotifController::class, 'gagal']);
+
+Route::get('fadhil', [FadhilController::class, 'fadhil']);
+
