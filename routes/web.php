@@ -15,6 +15,7 @@ use App\Http\Controllers\DikiController;
 use App\Http\Controllers\EnkripsiController;
 use App\Http\Controllers\HashController;
 use App\Http\Controllers\UploadController;
+use App\Http\Controllers\TesController;
 
 
 Route::get('/', function () {
@@ -117,3 +118,8 @@ Route::get('/hash/cek', [HashController::class, 'cek']);
 Route::get('/upload', [UploadController::class, 'upload']);
 Route::post('/upload/proses', [UploadController::class, 'prosesUpload']);
 Route::get('/upload/hapus/{id}', [UploadController::class, 'hapus']);
+
+//session
+Route::get('/session/tampil', [TesController::class, 'tampilkanSession']);
+Route::get('/session/buat', [TesController::class, 'buatSession']);
+Route::get('/session/hapus', [TesController::class, 'hapusSession']);
