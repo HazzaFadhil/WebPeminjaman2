@@ -13,6 +13,7 @@ use App\Http\Controllers\PenggunaController;
 use App\Http\Controllers\WebController;
 use App\Http\Controllers\DikiController;
 use App\Http\Controllers\EnkripsiController;
+use App\Http\Controllers\HashController;
 
 
 Route::get('/', function () {
@@ -105,4 +106,8 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 //enkripsi
 Route::get('/enkripsi', [EnkripsiController::class, 'enkripsi']);
 ROute::get('/data', [EnkripsiController::class, 'data']);
-route::get('/data/{data_rahasia}', [EnkripsiController::class, 'dataProses']);
+Route::get('/data/{data_rahasia}', [EnkripsiController::class, 'dataProses']);
+
+//hash
+Route::get('/hash', [HashController::class, 'hash']);
+Route::get('/hash/cek', [HashController::class, 'cek']);
