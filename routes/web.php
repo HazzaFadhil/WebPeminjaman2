@@ -14,6 +14,7 @@ use App\Http\Controllers\WebController;
 use App\Http\Controllers\DikiController;
 use App\Http\Controllers\EnkripsiController;
 use App\Http\Controllers\HashController;
+use App\Http\Controllers\UploadController;
 
 
 Route::get('/', function () {
@@ -111,3 +112,7 @@ Route::get('/data/{data_rahasia}', [EnkripsiController::class, 'dataProses']);
 //hash
 Route::get('/hash', [HashController::class, 'hash']);
 Route::get('/hash/cek', [HashController::class, 'cek']);
+
+//upload
+Route::get('/upload', [UploadController::class, 'upload']);
+Route::post('/upload/proses', [UploadController::class, 'prosesUpload']);
