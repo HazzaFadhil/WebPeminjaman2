@@ -116,3 +116,4 @@ Route::get('/hash/cek', [HashController::class, 'cek']);
 //upload
 Route::get('/upload', [UploadController::class, 'upload']);
 Route::post('/upload/proses', [UploadController::class, 'prosesUpload']);
+Route::get('/upload/hapus/{id}', [UploadController::class, 'hapus']);

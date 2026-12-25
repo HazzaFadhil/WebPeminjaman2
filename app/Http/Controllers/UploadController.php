@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 
 use App\Models\Gambar;
+use Illuminate\Support\Facades\File;
+
 
 class UploadController extends Controller
 {
@@ -34,5 +36,19 @@ class UploadController extends Controller
         ]);
 
         return redirect()->back();
+    }
+
+    public function hapus(int $id)
+    {
+        $gambar = Gambar::findOrFail($id);
+
+        $pathFile = public_path('data_file/' . $gambar->file);
+        if (File::exists($pathFile)) {
+            File::delete($pathFile);
+        }
+
+        $gambar->delete();
+        
+        return redirect()->back()->with('status', 'Data dan File berhasil dihapus.');
     }
 }
