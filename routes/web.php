@@ -2,6 +2,7 @@
 // Katanya ini bagian yang mengatur rute URL pada aplikasi yang kita buat dengan laravel.
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\DosenController;
 use App\Http\Controllers\MalasngodingController;
 use App\Http\Controllers\PegawaiController;
@@ -17,7 +18,7 @@ use App\Http\Controllers\HashController;
 use App\Http\Controllers\UploadController;
 use App\Http\Controllers\TesController;
 use App\Http\Controllers\NotifController;
-
+use App\Http\Controllers\HomeController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -136,3 +137,14 @@ Route::get('fadhil', [FadhilController::class, 'fadhil']);
 
 //Email pada Laravel
 Route::get('/kirimemail', [MalasngodingController::class, 'kirimEmail']);
+
+//
+Auth::routes(['verify' => true]);
+
+Route::get('/home', [HomeController::class, 'index'])
+    ->name('home')
+    ->middleware(['auth', 'verified']);
+
+//laporan pdf
+Route::get('/pegawai', [PegawaiController::class, 'index']);
+Route::get('/pegawai/cetak_pdf', [PegawaiController::class, 'cetakPdf']);

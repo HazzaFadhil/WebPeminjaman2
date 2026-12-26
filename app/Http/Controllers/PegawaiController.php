@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 
 use App\Models\Pegawai;
 
+use Barryvdh\DomPDF\Facade\Pdf;
+
 class PegawaiController extends Controller
 {
     public function index()
@@ -71,5 +73,17 @@ class PegawaiController extends Controller
         $pegawai->delete();
 
         return redirect('/pegawai');
+    }
+
+    public function cetakPdf()
+    {
+        $pegawai = Pegawai::all();
+
+        $pdf = Pdf::loadView('pegawai_pdf', compact('pegawai'))
+            ->setPaper('a4', 'landscape');
+
+        return $pdf->download('laporan-pegawai.pdf');
+        // Atau ganti ke ->stream('laporan-pegawai.pdf') jika ingin tampil langsung di tab browser.
+
     }
 }

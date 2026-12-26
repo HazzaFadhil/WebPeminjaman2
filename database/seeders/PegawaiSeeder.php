@@ -1,7 +1,7 @@
 <?php
 
 namespace Database\Seeders;
-
+use App\Models\Pegawai;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -12,18 +12,17 @@ class PegawaiSeeder extends Seeder
     /**
      * Run the database seeds.
      */
-    public function run()
+    public function run(): void
     {
         // data faker indonesia
-        $faker = Faker::create('id_ID');
+       $faker = fake('id_ID');
 
-        // membuat data dummy sebanyak 10 record
-        for ($x = 1; $x <= 10; $x++) {
-
-            // insert data dummy pegawai dengan faker
+        for ($i = 1; $i <= 20; $i++) {
             DB::table('pegawai')->insert([
-                'nama' => $faker->name,
-                'alamat' => $faker->address,
+                'pegawai_nama' => $faker->name(),
+                'pegawai_jabatan' => 'Karyawan',
+                'pegawai_umur' => $faker->numberBetween(22, 45),
+                'pegawai_alamat' => $faker->address(),
             ]);
         }
     }
