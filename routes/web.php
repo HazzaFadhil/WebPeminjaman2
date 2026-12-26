@@ -134,3 +134,5 @@ Route::get('/pesan/gagal', [NotifController::class, 'gagal']);
 
 Route::get('fadhil', [FadhilController::class, 'fadhil']);
 
+//Email pada Laravel
+Route::get('/kirimemail', [MalasngodingController::class, 'kirimEmail']);

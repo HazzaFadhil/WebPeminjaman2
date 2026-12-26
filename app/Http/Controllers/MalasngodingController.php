@@ -1,8 +1,9 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Mail\MalasngodingEmail;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class MalasngodingController extends Controller
 {
@@ -32,5 +33,12 @@ class MalasngodingController extends Controller
         }
 
         abort(404);
+    }
+
+    public function kirimEmail()
+    {
+        Mail::to('testing@example.com')->send(new MalasngodingEmail());
+
+        return 'Email telah dikirim.';
     }
 }
