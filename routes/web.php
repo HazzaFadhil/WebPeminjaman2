@@ -19,6 +19,7 @@ use App\Http\Controllers\UploadController;
 use App\Http\Controllers\TesController;
 use App\Http\Controllers\NotifController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\SiswaController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -133,7 +134,6 @@ Route::get('/pesan/sukses', [NotifController::class, 'sukses']);
 Route::get('/pesan/peringatan', [NotifController::class, 'peringatan']);
 Route::get('/pesan/gagal', [NotifController::class, 'gagal']);
 
-Route::get('fadhil', [FadhilController::class, 'fadhil']);
 
 //Email pada Laravel
 Route::get('/kirimemail', [MalasngodingController::class, 'kirimEmail']);
@@ -148,3 +148,7 @@ Route::get('/home', [HomeController::class, 'index'])
 //laporan pdf
 Route::get('/pegawai', [PegawaiController::class, 'index']);
 Route::get('/pegawai/cetak_pdf', [PegawaiController::class, 'cetakPdf']);
+
+//LAPORAN EXCEL
+Route::get('/siswa', [SiswaController::class, 'index']);
+Route::get('/siswa/export_excel', [SiswaController::class, 'exportExcel']);
