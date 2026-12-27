@@ -149,6 +149,11 @@ Route::get('/home', [HomeController::class, 'index'])
 Route::get('/pegawai', [PegawaiController::class, 'index']);
 Route::get('/pegawai/cetak_pdf', [PegawaiController::class, 'cetakPdf']);
 
-//LAPORAN EXCEL
+//LAPORAN (export) EXCEL
 Route::get('/siswa', [SiswaController::class, 'index']);
 Route::get('/siswa/export_excel', [SiswaController::class, 'exportExcel']);
+
+//Import Excel
+Route::get('/siswa', [SiswaController::class, 'index']);
+Route::get('/siswa/export_excel', [SiswaController::class, 'exportExcel']);
+Route::post('/siswa/import_excel', [SiswaController::class, 'importExcel']);
