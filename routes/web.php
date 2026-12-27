@@ -20,28 +20,30 @@ use App\Http\Controllers\TesController;
 use App\Http\Controllers\NotifController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\SiswaController;
+use Illuminate\Support\Facades\App;
+
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/beranda', function() {
+Route::get('/beranda', function () {
     return view('beranda');
 });
 
-Route::get('/login', function() {
+Route::get('/login', function () {
     return view('login');
 });
 
-Route::get('/mahasiswa', function() {
+Route::get('/mahasiswa', function () {
     return view('mahasiswa');
 });
 
-Route::get('halo', function() {
+Route::get('halo', function () {
     return "hallooo";
 });
 
-Route::get('blog', function() {
+Route::get('blog', function () {
     return view('blog');
 });
 
@@ -157,3 +159,20 @@ Route::get('/siswa/export_excel', [SiswaController::class, 'exportExcel']);
 Route::get('/siswa', [SiswaController::class, 'index']);
 Route::get('/siswa/export_excel', [SiswaController::class, 'exportExcel']);
 Route::post('/siswa/import_excel', [SiswaController::class, 'importExcel']);
+
+//
+// Default locale dari .env / config
+Route::get('/form', function () {
+    return view('biodata');
+});
+
+// Locale via URL (/id/form atau /en/form) dengan validasi sederhana
+Route::get('/{locale}/form', function (string $locale) {
+    if (!in_array($locale, ['id', 'en'], true)) {
+        abort(404);
+    }
+
+    App::setLocale($locale);
+
+    return view('biodata');
+});
