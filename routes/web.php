@@ -21,6 +21,7 @@ use App\Http\Controllers\NotifController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\SiswaController;
 use Illuminate\Support\Facades\App;
+use App\Http\Controllers\HaloController;
 
 
 Route::get('/', function () {
@@ -176,3 +177,8 @@ Route::get('/{locale}/form', function (string $locale) {
 
     return view('biodata');
 });
+
+
+
+Route::get('/halo/{nama}', [HaloController::class, 'halo']);
+Route::get('/halo', [HaloController::class, 'panggil']);
